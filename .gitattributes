@@ -1,0 +1,4 @@
+# cmd.exe needs CRLF line endings: check out batch files with CRLF on every platform,
+# and ship them that way in source archives.
+*.bat text eol=crlf
+*.cmd text eol=crlf
