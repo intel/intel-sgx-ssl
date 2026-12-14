@@ -1,4 +1,4 @@
-﻿Rem 
+Rem 
 Rem Copyright (C) 2011-2021 Intel Corporation. All rights reserved.
 Rem 
 Rem Redistribution and use in source and binary forms, with or without
@@ -180,7 +180,7 @@ xcopy /y include %SGXSSL_ROOT%\sgx\test_app\enclave\ /i /t /e
 xcopy /y include\crypto\* %SGXSSL_ROOT%\sgx\test_app\enclave\crypto\
 xcopy /y include\internal\* %SGXSSL_ROOT%\sgx\test_app\enclave\internal\
 
-echo "Done building OpenSSL for %my_Platform% | %my_Configuration%. Building Intel® Software Guard Extensions SSL libraries  %date% %time%"
+echo "Done building OpenSSL for %my_Platform% | %my_Configuration%. Building Intel(R) Software Guard Extensions SSL libraries  %date% %time%"
 
 if "%TEST_MODE%" equ "CRYPTO_ONLY" (
 goto end
