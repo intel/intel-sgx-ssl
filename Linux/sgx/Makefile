@@ -35,6 +35,11 @@ LINUX_SGX_BUILD ?= 0
 .PHONY: all clean test
 
 BUILD_OPENSSL := ../build_openssl.sh
+# build_openssl.sh runs make itself. A '+' on the line that calls it marks it as a
+# recursive make, so GNU make before 4.4 passes it the job server and OpenSSL builds
+# with the caller's -j. Under -n, -q or -t the '+' is left out, so make does not run
+# the script there (a '+' line runs even in those modes).
+BUILD_OPENSSL_RECURSE = $(if $(strip $(foreach f,n q t,$(findstring $(f),$(firstword -$(MAKEFLAGS))))),,+)
 
 ifeq ($(SPACE_OPT), 1)
 	OPENSSL_CONFIG += space-opt
@@ -84,7 +89,7 @@ endif
 endif
 
 $(PACKAGE_LIB)/$(OPENSSL_LIB):
-	test -f $(PACKAGE_LIB)/$(OPENSSL_LIB) || $(BUILD_OPENSSL) $(OPENSSL_CONFIG) $(MITIGATION-CVE-2020-0551) $(MITIGATION_CFLAGS)
+	$(BUILD_OPENSSL_RECURSE)test -f $(PACKAGE_LIB)/$(OPENSSL_LIB) || $(BUILD_OPENSSL) $(OPENSSL_CONFIG) $(MITIGATION-CVE-2020-0551) $(MITIGATION_CFLAGS)
 
 clean:	
 	$(MAKE) -C $(TRUSTED_LIB_DIR) clean
